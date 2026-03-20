@@ -1,0 +1,182 @@
+================================================================
+   GUIDE COMPLET — PUBLIER SOS INFO LUDO SUR GITHUB
+   SOS INFO LUDO | 06.59.59.05.15
+================================================================
+
+Ce guide vous explique comment mettre vos deux applications
+sur GitHub pour que vos futurs clients et utilisateurs
+puissent les télécharger facilement.
+
+================================================================
+ÉTAPE 1 — CRÉER LE DÉPÔT GITHUB
+================================================================
+
+1. Allez sur https://github.com
+   → Connectez-vous avec votre compte lerapeurdu62280-debug
+
+2. Cliquez sur le bouton VERT "+ New" (en haut à gauche)
+
+3. Remplissez le formulaire :
+   ┌─────────────────────────────────────────────────────┐
+   │ Repository name : SOS-INFO-LUDO-Suite               │
+   │ Description     : ⚡ Windows Optimizer + Technicien  │
+   │ Visibility      : ✅ Public (pour que tout le monde  │
+   │                    puisse télécharger)               │
+   │ Add README      : ❌ NON (on en a déjà un)          │
+   └─────────────────────────────────────────────────────┘
+
+4. Cliquez sur "Create repository"
+
+5. COPIEZ l'URL qui s'affiche, elle ressemble à :
+   https://github.com/lerapeurdu62280-debug/SOS-INFO-LUDO-Suite.git
+   → Gardez-la pour l'étape 3 !
+
+================================================================
+ÉTAPE 2 — INSTALLER GIT SUR VOTRE PC
+================================================================
+
+1. Allez sur https://git-scm.com/download/win
+2. Téléchargez "64-bit Git for Windows Setup"
+3. Installez avec les options par défaut (tout Next)
+4. Redémarrez votre ordinateur
+
+================================================================
+ÉTAPE 3 — ORGANISER VOS FICHIERS
+================================================================
+
+Créez cette structure de dossiers sur votre Bureau :
+
+📁 SOS-INFO-LUDO-Suite/              ← Dossier principal
+├── 📄 README.md                      ← (depuis GITHUB_SETUP)
+├── 📄 requirements.txt               ← (depuis GITHUB_SETUP)
+├── 📄 .gitignore                     ← (depuis GITHUB_SETUP)
+├── 📄 LICENSE                        ← (depuis GITHUB_SETUP)
+├── 📄 main.py                        ← Votre app CLIENT
+├── 📄 build_exe.py                   ← Script compilation client
+├── 📄 install.bat                    ← Installation
+├── 📄 launch.bat                     ← Lancement
+└── 📁 SOS_TECHNICIEN/
+    ├── 📄 technicien.py              ← Votre app TECHNICIEN
+    ├── 📄 BUILD_EXE.bat              ← Compilation technicien
+    └── 📄 launch_technicien.bat      ← Lancement technicien
+
+================================================================
+ÉTAPE 4 — CRÉER UN TOKEN D'AUTHENTIFICATION GITHUB
+================================================================
+
+(Nécessaire depuis 2021 — GitHub n'accepte plus les mots de passe)
+
+1. Allez sur https://github.com/settings/tokens
+2. Cliquez "Generate new token" → "Generate new token (classic)"
+3. Remplissez :
+   - Note    : SOS INFO LUDO Upload
+   - Expiration : 90 days (ou No expiration)
+   - Cochez  : ✅ repo (cochez TOUT le groupe repo)
+4. Cliquez "Generate token"
+5. COPIEZ le token qui s'affiche (commence par ghp_...)
+   ⚠️ Il ne sera affiché qu'UNE SEULE FOIS — sauvegardez-le !
+
+================================================================
+ÉTAPE 5 — PUBLIER SUR GITHUB (2 méthodes)
+================================================================
+
+--- MÉTHODE A : Script automatique (plus simple) ---
+
+1. Copiez le fichier PUBLIER_SUR_GITHUB.bat dans votre
+   dossier SOS-INFO-LUDO-Suite/
+2. Double-cliquez dessus en tant qu'Administrateur
+3. Collez l'URL de votre dépôt quand demandé
+4. Quand GitHub demande votre mot de passe :
+   → NE PAS mettre votre vrai mot de passe !
+   → Collez votre TOKEN (ghp_...) à la place
+
+--- MÉTHODE B : Commandes manuelles ---
+
+Ouvrez PowerShell ou CMD dans votre dossier, puis :
+
+    git init
+    git add .
+    git commit -m "Publication initiale - SOS INFO LUDO v3.0"
+    git remote add origin https://github.com/lerapeurdu62280-debug/SOS-INFO-LUDO-Suite.git
+    git branch -M main
+    git push -u origin main
+
+Quand demandé :
+    Username : lerapeurdu62280-debug
+    Password : votre TOKEN (ghp_...)
+
+================================================================
+ÉTAPE 6 — VÉRIFIER ET EMBELLIR VOTRE DÉPÔT
+================================================================
+
+1. Allez sur votre dépôt GitHub
+   → Vous devez voir tous vos fichiers
+
+2. Le README.md s'affiche automatiquement sur la page d'accueil
+   avec les badges et la description
+
+3. AJOUTEZ DES TOPICS pour être trouvé plus facilement :
+   → Cliquez sur l'engrenage ⚙️ à côté de "About"
+   → Ajoutez : windows, optimizer, python, customtkinter,
+                technicien, tools, windows10, windows11
+
+4. AJOUTEZ UNE DESCRIPTION :
+   "⚡ Suite d'outils Windows tout-en-un — Optimizer + Technicien"
+
+================================================================
+ÉTAPE 7 — CRÉER UNE RELEASE (optionnel mais recommandé)
+================================================================
+
+Pour que les utilisateurs puissent télécharger les .exe
+directement sans avoir Python :
+
+1. Compilez d'abord vos .exe :
+   - python build_exe.py  → génère dist/SOS_INFO_LUDO_Optimizer.exe
+   - BUILD_EXE.bat        → génère dist/SOS_TECHNICIEN_v1.exe
+
+2. Sur GitHub, allez dans "Releases" → "Create a new release"
+
+3. Remplissez :
+   - Tag version   : v3.0
+   - Title         : SOS INFO LUDO Suite v3.0
+   - Description   : Description de la version
+
+4. Dans "Attach binaries" : glissez-déposez vos .exe
+
+5. Cliquez "Publish release"
+
+→ Les utilisateurs peuvent maintenant télécharger les .exe
+  directement depuis la page GitHub !
+
+================================================================
+METTRE À JOUR VOTRE DÉPÔT (futures modifications)
+================================================================
+
+Après chaque modification de vos fichiers :
+
+    git add .
+    git commit -m "Description de ce qui a changé"
+    git push
+
+C'est tout ! Vos fichiers se mettent à jour automatiquement.
+
+================================================================
+RÉSUMÉ DES LIENS UTILES
+================================================================
+
+Votre dépôt GitHub :
+https://github.com/lerapeurdu62280-debug/SOS-INFO-LUDO-Suite
+
+Télécharger Git :
+https://git-scm.com/download/win
+
+Créer un token GitHub :
+https://github.com/settings/tokens
+
+Aide GitHub (français) :
+https://docs.github.com/fr
+
+================================================================
+SOS INFO LUDO | 06.59.59.05.15
+© 2025 — Tous droits réservés
+================================================================

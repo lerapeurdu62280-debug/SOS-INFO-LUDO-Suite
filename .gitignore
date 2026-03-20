@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.spec
+
+# PyInstaller output
+/dist/
+/build/
+
+# Environnements virtuels
+venv/
+.venv/
+env/
+.env/
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Données utilisateur locales (historique, notes)
+*/SOS_INFO_LUDO/
+*/SOS_TECHNICIEN/
+
+# Fichiers temporaires
+*.tmp
+*.temp
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Fichiers de rapport générés
+rapport_*.txt
+rapport_*.pdf
+intervention_*.txt
+intervention_*.pdf
+historique_*.txt
+wifi_profiles_*.txt
+drivers_list.txt
